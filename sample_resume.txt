@@ -1,0 +1,7 @@
+Sakshi Bule
+B.E. Computer Engineering - MMIT, Pune
+Skills: Python, SQL, Pandas, NumPy, Scikit-learn, TensorFlow, Keras, PyTorch, OpenCV, LightGBM, Streamlit
+Projects:
+- Home Loan Default Prediction: Analyzed 307,511 records, handled class imbalance, trained LightGBM, Random Forest, and Logistic Regression.
+- Rice Leaf Disease Detection: Used MobileNetV2 transfer learning and data augmentation with TensorFlow/Keras.
+- Dog Breed Classification: Built a Streamlit app with pretrained MobileNetV2 on Stanford Dogs dataset.

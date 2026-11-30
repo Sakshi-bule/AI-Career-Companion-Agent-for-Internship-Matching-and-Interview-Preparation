@@ -1,0 +1,102 @@
+[
+  {
+    "job_id": "INT-001",
+    "job_title": "Machine Learning & Data Science Intern",
+    "company": "FinPulse Analytics",
+    "location": "Remote",
+    "description": "Build predictive risk and tabular classification models using Python, gradient boosting, and structured feature engineering pipelines.",
+    "responsibilities": [
+      "Clean and analyze large tabular datasets and handle class imbalance",
+      "Train, evaluate, and compare tree-based and linear models such as LightGBM and Logistic Regression",
+      "Document model metrics and feature insights for engineering reviews"
+    ],
+    "required_skills": ["Python", "Pandas", "NumPy", "Scikit-learn", "SQL"],
+    "preferred_skills": ["LightGBM", "XGBoost", "Git"],
+    "qualifications": [
+      "Hands-on experience with tabular data preprocessing and classification metrics",
+      "Familiarity with Python data science libraries"
+    ],
+    "experience_required": "0-1 years or academic/capstone ML projects",
+    "education_required": "B.E. / B.Tech / B.Sc. in Computer Science, Data Science, or related field"
+  },
+  {
+    "job_id": "INT-002",
+    "job_title": "Computer Vision & Deep Learning Intern",
+    "company": "AgriSense Labs",
+    "location": "Pune, Maharashtra",
+    "description": "Develop image classification and visual inspection pipelines using transfer learning, data augmentation, and deep learning frameworks.",
+    "responsibilities": [
+      "Prepare image datasets and apply data augmentation for robust training",
+      "Fine-tune convolutional architectures such as MobileNetV2 in TensorFlow/Keras or PyTorch",
+      "Evaluate classification accuracy and export inference workflows"
+    ],
+    "required_skills": ["Python", "TensorFlow", "Keras", "OpenCV", "NumPy"],
+    "preferred_skills": ["PyTorch", "Transfer Learning", "Git"],
+    "qualifications": [
+      "Practical image classification project experience",
+      "Understanding of train/validation/test splits and overfitting prevention"
+    ],
+    "experience_required": "Academic or personal computer vision projects",
+    "education_required": "Pursuing B.E. / B.Tech in Computer Engineering, AI/ML, or related discipline"
+  },
+  {
+    "job_id": "INT-003",
+    "job_title": "AI / LLM & RAG Application Intern",
+    "company": "VectorCraft Systems",
+    "location": "Remote",
+    "description": "Assist in building retrieval-augmented generation workflows, vector search indexing, and structured LLM tool pipelines.",
+    "responsibilities": [
+      "Chunk domain documents and generate vector embeddings for semantic retrieval",
+      "Build evaluation test cases for retrieval relevance and response grounding",
+      "Integrate LLM APIs with structured schemas and web interfaces"
+    ],
+    "required_skills": ["Python", "SQL", "Git"],
+    "preferred_skills": ["Embeddings", "Vector Databases", "Streamlit", "FastAPI"],
+    "qualifications": [
+      "Strong Python fundamentals and comfort working with JSON/APIs",
+      "Willingness to test and debug multi-step AI pipelines"
+    ],
+    "experience_required": "Entry-level / student intern",
+    "education_required": "B.E. / B.Tech or equivalent undergraduate degree in progress"
+  },
+  {
+    "job_id": "INT-004",
+    "job_title": "Data Analytics & BI Intern",
+    "company": "MetricBridge Solutions",
+    "location": "Pune, Maharashtra",
+    "description": "Query relational databases, analyze operational trends, and build clear interactive summaries for stakeholders.",
+    "responsibilities": [
+      "Write SQL queries and Pandas transformations on operational datasets",
+      "Detect missing values, anomalies, and trend shifts",
+      "Build lightweight interactive dashboards or reports"
+    ],
+    "required_skills": ["SQL", "Python", "Pandas"],
+    "preferred_skills": ["Streamlit", "Data Visualization", "Excel"],
+    "qualifications": [
+      "Solid SQL querying and data cleaning skills",
+      "Clear communication of analytical findings"
+    ],
+    "experience_required": "0-1 years or academic analytics projects",
+    "education_required": "Undergraduate degree in Computer Engineering, IT, or Statistics"
+  },
+  {
+    "job_id": "INT-005",
+    "job_title": "Applied Deep Learning Intern",
+    "company": "Visionary AI Studio",
+    "location": "Remote",
+    "description": "Experiment with neural network training, model evaluation, and lightweight demo apps for visual and structured tasks.",
+    "responsibilities": [
+      "Train and benchmark neural network models using PyTorch or TensorFlow/Keras",
+      "Track validation metrics and error cases across datasets",
+      "Prototype interactive demos using Streamlit or Python scripts"
+    ],
+    "required_skills": ["Python", "PyTorch", "TensorFlow", "NumPy"],
+    "preferred_skills": ["Streamlit", "OpenCV", "Keras"],
+    "qualifications": [
+      "Experience training deep learning models on real datasets",
+      "Clean, reproducible Python code"
+    ],
+    "experience_required": "Student / entry-level",
+    "education_required": "B.E. / B.Tech in Computer Science or AI/ML"
+  }
+]

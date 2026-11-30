@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+.env
+data/chroma_db/
+data/career_companion.db

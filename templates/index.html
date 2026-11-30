@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Career Companion — Dashboard</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #4f46e5;
+      --accent-soft: #eef2ff;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-text: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .app-shell {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      min-height: 100vh;
+    }
+    .sidebar {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #6366f1;
+      box-shadow: 0 0 12px #6366f1;
+    }
+    .nav-group { display: flex; flex-direction: column; gap: 6px; }
+    .nav-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      margin-bottom: 4px;
+      padding: 0 10px;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: #cbd5e1;
+      border: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .nav-btn.active { background: var(--accent); color: #fff; font-weight: 600; }
+    .profile-box {
+      margin-top: auto;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.84rem;
+    }
+    .profile-box .name { font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .profile-box .sub { color: #cbd5e1; line-height: 1.4; }
+    .main {
+      padding: 28px 32px;
+      max-width: 1200px;
+      width: 100%;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .topbar h1 { margin: 0; font-size: 1.55rem; letter-spacing: -0.02em; }
+    .topbar p { margin: 4px 0 0; color: var(--muted); font-size: 0.92rem; }
+    .upload-inline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+    }
+    .upload-inline input[type="file"] { font-size: 0.84rem; max-width: 220px; }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: #4338ca; }
+    .alert-ok {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #a7f3d0;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+    .alert-err {
+      background: var(--error-bg);
+      color: var(--error-text);
+      border: 1px solid #fecaca;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .kpi-title { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-value { font-size: 1.65rem; font-weight: 700; margin-top: 6px; }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .card h2 { margin: 0 0 14px; font-size: 1.1rem; }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .chip-neutral {
+      background: var(--surface-muted);
+      color: #334155;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+    .project-item {
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .project-item:last-child { margin-bottom: 0; }
+    .project-title { font-weight: 700; margin-bottom: 4px; }
+    .project-desc { color: #475569; font-size: 0.88rem; margin-bottom: 8px; }
+    .match-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .match-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .match-role { font-size: 1.08rem; font-weight: 700; }
+    .match-company { color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+    .score-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    .bar-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 14px;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+    .panel-section { display: none; }
+    .panel-section.active { display: block; }
+    @media (max-width: 900px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .kpi-grid, .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Career Companion</span>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Dashboards</div>
+        <button type="button" class="nav-btn {% if active_tab == 'overview' %}active{% endif %}" data-tab="overview">Profile Overview</button>
+        <button type="button" class="nav-btn {% if active_tab == 'matches' %}active{% endif %}" data-tab="matches">Internship Matches</button>
+        <button type="button" class="nav-btn {% if active_tab == 'suite' %}active{% endif %}" data-tab="suite">Career Suite (M3)</button>
+      </div>
+
+      {% if profile %}
+        <div class="profile-box">
+          <div class="name">{{ profile.name }}</div>
+          <div class="sub">
+            Auto-Role: <strong>{{ profile.preferred_role }}</strong><br />
+            Focus: <strong>{{ profile.preferred_location }}</strong>
+          </div>
+        </div>
+      {% endif %}
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1>AI Career Companion Workspace</h1>
+          <p>Resume intelligence automatically detects your role fit and ranks curated internships.</p>
+        </div>
+
+        <form class="upload-inline" action="/upload-resume" method="post" enctype="multipart/form-data">
+          <input type="file" name="resume_file" accept=".pdf,.docx,.txt" required />
+          <button type="submit" class="btn-primary">Upload &amp; Analyze</button>
+        </form>
+      </div>
+
+      {% if status_message %}
+        <div class="alert-ok">{{ status_message }}</div>
+      {% endif %}
+      {% if error_message %}
+        <div class="alert-err">{{ error_message }}</div>
+      {% endif %}
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-title">Detected Skills</div>
+          <div class="kpi-value">{{ profile.skills | length if profile else 0 }}</div>
+          <div class="kpi-sub">Extracted from resume</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Projects Indexed</div>
+          <div class="kpi-value">{{ profile.projects | length if profile else 0 }}</div>
+          <div class="kpi-sub">Grounded evidence items</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Top Match Score</div>
+          <div class="kpi-value">{{ top_score }}%</div>
+          <div class="kpi-sub">Out of {{ total_jobs }} curated roles</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-title">Average Fit</div>
+          <div class="kpi-value">{{ avg_score }}%</div>
+          <div class="kpi-sub">Across current matches</div>
+        </div>
+      </div>
+
+      <section id="tab-overview" class="panel-section {% if active_tab == 'overview' %}active{% endif %}">
+        {% if profile %}
+          <div class="two-col">
+            <div class="card">
+              <h2>Extracted Skills &amp; Auto-Inferred Fit</h2>
+              <p class="match-company">
+                <strong>Auto-Detected Role:</strong> {{ profile.preferred_role }} &nbsp;|&nbsp;
+                <strong>Location Cue:</strong> {{ profile.preferred_location }}
+              </p>
+              <div class="chip-wrap" style="margin-top: 12px;">
+                {% for skill in profile.skills %}
+                  <span class="chip">{{ skill }}</span>
+                {% endfor %}
+              </div>
+
+              {% if profile.education %}
+                <h2 style="margin-top: 22px;">Education</h2>
+                {% for edu in profile.education %}
+                  <div class="project-item">
+                    <div class="project-title">{{ edu.degree }}</div>
+                    <div class="project-desc">{{ edu.institution }}{% if edu.year %} • {{ edu.year }}{% endif %}{% if edu.score %} • {{ edu.score }}{% endif %}</div>
+                  </div>
+                {% endfor %}
+              {% endif %}
+            </div>
+
+            <div class="card">
+              <h2>Projects &amp; Matching Trigger</h2>
+              {% for proj in profile.projects %}
+                <div class="project-item">
+                  <div class="project-title">{{ proj.title }}</div>
+                  <div class="project-desc">{{ proj.description }}</div>
+                  <div class="chip-wrap">
+                    {% for tech in proj.tech_stack %}
+                      <span class="chip-neutral">{{ tech }}</span>
+                    {% endfor %}
+                  </div>
+                </div>
+              {% endfor %}
+
+              <form action="/run-matching" method="post" style="margin-top: 16px;">
+                <input type="hidden" name="candidate_id" value="{{ profile.candidate_id }}" />
+                <input type="hidden" name="top_k" value="5" />
+                <button type="submit" class="btn-primary">Refresh Ranked Matches</button>
+              </form>
+            </div>
+          </div>
+        {% else %}
+          <div class="card">
+            <h2>No Candidate Profile Loaded Yet</h2>
+            <p class="match-company">Upload a PDF, DOCX, or TXT resume in the top-right bar to automatically build your profile and rank matching internships.</p>
+          </div>
+        {% endif %}
+      </section>
+
+      <section id="tab-matches" class="panel-section {% if active_tab == 'matches' %}active{% endif %}">
+        {% if matches %}
+          {% for item in matches %}
+            <div class="match-card">
+              <div class="match-top">
+                <div>
+                  <div class="match-role">#{{ item.rank }} {{ item.job_title }}</div>
+                  <div class="match-company">{{ item.company }} • {{ item.location }}</div>
+                </div>
+                <span class="score-pill">{{ item.match_score }}% Match</span>
+              </div>
+
+              <div class="bar-track">
+                <div class="bar-fill" style="width: {{ item.match_score }}%;"></div>
+              </div>
+
+              <p style="margin: 0 0 10px; font-size: 0.92rem; line-height: 1.5;">{{ item.reasoning }}</p>
+
+              <div class="chip-wrap" style="margin-bottom: 8px;">
+                {% for s in item.matched_skills %}
+                  <span class="chip">Matched: {{ s }}</span>
+                {% endfor %}
+              </div>
+              <div class="chip-wrap">
+                {% for m in item.missing_skills %}
+                  <span class="chip-neutral">Gap: {{ m }}</span>
+                {% endfor %}
+              </div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <div class="card">
+            <h2>Internship Matches</h2>
+            <p class="match-company">Upload a resume or click <strong>Refresh Ranked Matches</strong> on your profile to view scored internship recommendations.</p>
+          </div>
+        {% endif %}
+      </section>
+
+      <section id="tab-suite" class="panel-section {% if active_tab == 'suite' %}active{% endif %}">
+        <div class="two-col">
+          <div class="card">
+            <h2>Skill Gap &amp; Learning Roadmap</h2>
+            <p class="match-company">Compares your profile against target internships to prioritize high-impact missing skills and study steps.</p>
+          </div>
+          <div class="card">
+            <h2>Resume &amp; Cover Letter Tailoring</h2>
+            <p class="match-company">Aligns bullet points and cover letters to a selected internship without fabricating experience.</p>
+          </div>
+          <div class="card">
+            <h2>Interview Prep Simulator</h2>
+            <p class="match-company">Generates role-specific technical and project questions plus structured answers.</p>
+          </div>
+          <div class="card">
+            <h2>Conversational Career Assistant</h2>
+            <p class="match-company">Answers grounded questions about your profile, project impact, and next steps.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll(".nav-btn[data-tab]");
+    const sections = document.querySelectorAll(".panel-section");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-tab");
+        buttons.forEach((b) => b.classList.remove("active"));
+        sections.forEach((s) => s.classList.remove("active"));
+        btn.classList.add("active");
+        const el = document.getElementById("tab-" + target);
+        if (el) el.classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>
